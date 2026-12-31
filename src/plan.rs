@@ -368,7 +368,7 @@ fn compile_inner(
 ) -> Result<CompiledPlan> {
     let (planned_sheets, model_checks) =
         evaluate_sheets_only(assumptions, user_sheets, scenarios, checks, style);
-    let charts = order_charts(make, work_dir, chart_specs, &planned_sheets, rights, style)?;
+    let charts = order_charts(make, work_dir, chart_specs, &planned_sheets, rights)?;
 
     let out_title = style.tone.format_heading(title);
     let out_summary = style.tone.format_note(summary);
@@ -970,7 +970,7 @@ fn finalize_sheets(
     evaluated: &[BTreeMap<(u32, u32), CellValue>],
     style: &ResolvedTableStyle,
 ) -> Vec<PlannedSheet> {
-    let nf = style.graphic.number_format.as_str();
+    let (numbers, _) = style.numbers();
     drafts
         .iter()
         .enumerate()
@@ -989,9 +989,9 @@ fn finalize_sheets(
                     .get(g.col.saturating_sub(1) as usize)
                     .map_or(ColumnType::Number, |c| c.kind);
                 let display = if is_header {
-                    val.display_plain(nf)
+                    val.shown(&numbers)
                 } else {
-                    format_cell_display(&val, col_kind, cell_fmt.as_deref(), nf)
+                    format_cell_display(&val, col_kind, cell_fmt.as_deref(), &numbers)
                 };
                 let is_total = d
                     .total_start_row
@@ -1048,7 +1048,6 @@ pub fn build_chart_orders(
     resolved_entries: &BTreeMap<String, cgs::descriptions::EntryView>,
     order_words: Option<&str>,
     order_rough: bool,
-    number_format: &str,
 ) -> Result<Vec<BuiltChartOrder>> {
     let mut built = Vec::with_capacity(chart_specs.len());
     for ch in chart_specs {
@@ -1101,7 +1100,7 @@ pub fn build_chart_orders(
                     let x_val = match &xc.value {
                         CellValue::Number(n) => json!(n),
                         CellValue::Empty => continue,
-                        other => json!(other.display_plain(number_format)),
+                        other => json!(other.data_text()),
                     };
                     pts.push(json!({
                         "x": x_val,
@@ -1185,7 +1184,6 @@ fn order_charts(
     chart_specs: &[ChartPartSpec],
     sheets: &[PlannedSheet],
     rights: &BriefRights,
-    style: &ResolvedTableStyle,
 ) -> Result<Vec<AttachedChart>> {
     if chart_specs.is_empty() {
         return Ok(Vec::new());
@@ -1220,7 +1218,6 @@ fn order_charts(
         make.entries,
         combined_words.as_deref(),
         make.order.rough,
-        &style.graphic.number_format,
     )?;
     let orders: Vec<PartOrder> = built.iter().map(|b| b.order.clone()).collect();
     let sheet_refs: Vec<(String, String, String)> = built
@@ -1301,7 +1298,7 @@ fn render_table_output(
                             .cells
                             .iter()
                             .find(|cell| cell.row == r && cell.col == c)
-                            .map(|cell| cell.value.display_plain("plain"))
+                            .map(|cell| cell.value.data_text())
                             .unwrap_or_default();
                         row_vals.push(csv_escape(&txt));
                     }
@@ -1318,7 +1315,7 @@ fn render_table_output(
                 .map(|s| {
                     let mut ps = s.clone();
                     for cell in &mut ps.cells {
-                        cell.display = cell.value.display_plain("plain");
+                        cell.display = cell.value.data_text();
                         cell.format = None;
                     }
                     ps

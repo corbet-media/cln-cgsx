@@ -3,6 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use cgs_design::number::{Form, Numbers};
 use serde::{Deserialize, Serialize};
 
 use crate::brief::ColumnType;
@@ -39,7 +40,8 @@ impl CellValue {
         matches!(self, CellValue::Error(_))
     }
 
-    pub fn display_plain(&self, number_format: &str) -> String {
+    /// The value as data, in no language: what formulas, CSV and JSON carry.
+    pub fn data_text(&self) -> String {
         match self {
             CellValue::Empty => String::new(),
             CellValue::Bool(b) => {
@@ -49,49 +51,50 @@ impl CellValue {
                     "FALSE".to_owned()
                 }
             }
-            CellValue::Number(n) => format_number(*n, number_format),
+            CellValue::Number(n) => decimal_text(*n),
             CellValue::Text(s) | CellValue::Error(s) => s.clone(),
+        }
+    }
+
+    /// The value as the reader of the workbook sees it.
+    pub fn shown(&self, numbers: &Numbers) -> String {
+        match self {
+            CellValue::Number(n) => shown_number(*n, numbers),
+            other => other.data_text(),
         }
     }
 }
 
-/// Formats a numeric value according to `cdsg`'s `number-format` setting without losing
-/// precision on rates/ratios.
-pub fn format_number(n: f64, number_format: &str) -> String {
+/// A computed number as decimal text, rates and ratios without losing precision.
+fn decimal_text(n: f64) -> String {
     if !n.is_finite() {
         return "#NUM!".to_owned();
     }
-    let clean = if n.abs() < 1e-12 { 0.0 } else { n };
-    match number_format {
-        "scientific" => format!("{clean:.3e}"),
-        "compact-si" => {
-            let abs = clean.abs();
-            if abs >= 1_000_000_000.0 {
-                format!("{:.2}G", clean / 1_000_000_000.0)
-            } else if abs >= 1_000_000.0 {
-                format!("{:.2}M", clean / 1_000_000.0)
-            } else if abs >= 1_000.0 {
-                format!("{:.1}k", clean / 1_000.0)
-            } else {
-                trim_decimal(clean, 6)
-            }
-        }
-        "grouped" => {
-            let raw = trim_decimal(clean, 6);
-            let (neg, unsigned) = match raw.strip_prefix('-') {
-                Some(rest) => ("-", rest),
-                None => ("", raw.as_str()),
-            };
-            let (int_part, frac_part) = unsigned.split_once('.').unwrap_or((unsigned, ""));
-            let grouped = group_thousands(int_part);
-            if frac_part.is_empty() {
-                format!("{neg}{grouped}")
-            } else {
-                format!("{neg}{grouped}.{frac_part}")
-            }
-        }
-        _ => trim_decimal(clean, 6),
+    trim_decimal(cleaned(n), 6)
+}
+
+/// A sum that should be nothing may miss it by a binary tail.
+fn cleaned(n: f64) -> f64 {
+    if n.abs() < 1e-12 { 0.0 } else { n }
+}
+
+fn shown_number(n: f64, numbers: &Numbers) -> String {
+    if !n.is_finite() {
+        return "#NUM!".to_owned();
     }
+    let clean = cleaned(n);
+    // A power of ten and a shortened number reckon with the value as it is.
+    let exact = match numbers.form() {
+        Form::Scientific => true,
+        Form::CompactSi => clean.abs() >= 1e3,
+        Form::Plain | Form::Grouped => false,
+    };
+    let decimal = if exact {
+        clean.to_string()
+    } else {
+        decimal_text(clean)
+    };
+    numbers.write(&decimal).unwrap_or(decimal)
 }
 
 /// Formats a cell value honouring column type (`Percent`, `Integer`, etc.), explicit cell/column
@@ -100,7 +103,7 @@ pub fn format_cell_display(
     val: &CellValue,
     col_kind: ColumnType,
     cell_format: Option<&str>,
-    number_format: &str,
+    numbers: &Numbers,
 ) -> String {
     match val {
         CellValue::Number(n) => {
@@ -111,18 +114,19 @@ pub fn format_cell_display(
             let is_pct =
                 col_kind == ColumnType::Percent || cell_format.is_some_and(|f| f.contains('%'));
             if is_pct {
-                let pct = clean * 100.0;
-                return format!("{}%", trim_decimal(pct, 4));
+                // A share is never grouped or shortened; its decimal sign is the language's.
+                let pct = trim_decimal(clean * 100.0, 4);
+                return format!("{}%", numbers.plain().write(&pct).unwrap_or(pct));
             }
             if col_kind == ColumnType::Integer {
                 let rounded = clean.round();
                 if (clean - rounded).abs() < 1e-6 {
-                    return format_number(rounded, number_format);
+                    return shown_number(rounded, numbers);
                 }
             }
-            format_number(clean, number_format)
+            shown_number(clean, numbers)
         }
-        _ => val.display_plain(number_format),
+        _ => val.shown(numbers),
     }
 }
 
@@ -137,17 +141,6 @@ fn trim_decimal(n: f64, max_places: usize) -> String {
     } else {
         s.to_owned()
     }
-}
-
-fn group_thousands(digits: &str) -> String {
-    let mut out = String::with_capacity(digits.len() + digits.len() / 3);
-    for (i, ch) in digits.chars().rev().enumerate() {
-        if i > 0 && i % 3 == 0 {
-            out.push(',');
-        }
-        out.push(ch);
-    }
-    out.chars().rev().collect()
 }
 
 /// Converts a 1-based column index (`1 -> A`, `27 -> AA`).
@@ -350,8 +343,8 @@ impl EvalContext {
                         }
                         Ok(EvalVal::Scalar(CellValue::Text(format!(
                             "{}{}",
-                            a.display_plain("plain"),
-                            b.display_plain("plain")
+                            a.data_text(),
+                            b.data_text()
                         ))))
                     }
                     BinOp::Add | BinOp::Sub | BinOp::Mul | BinOp::Div | BinOp::Pow => {
@@ -1297,9 +1290,9 @@ fn compare_vals(op: BinOp, a: &CellValue, b: &CellValue) -> Result<CellValue, St
         (CellValue::Empty, CellValue::Bool(y)) => false.cmp(y),
         (CellValue::Bool(x), CellValue::Empty) => x.cmp(&false),
         _ => a
-            .display_plain("plain")
+            .data_text()
             .to_ascii_lowercase()
-            .cmp(&b.display_plain("plain").to_ascii_lowercase()),
+            .cmp(&b.data_text().to_ascii_lowercase()),
     };
     let ans = match op {
         BinOp::Eq => ord == std::cmp::Ordering::Equal,

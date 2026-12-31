@@ -1165,3 +1165,62 @@ fn a_named_font_nobody_has_stays_in_the_workbook_and_is_told() {
     assert_eq!(style.faces_nobody_has(&answer, true).len(), 3);
     assert_eq!(style.faces_nobody_has(&bundle, true), []);
 }
+
+#[test]
+fn a_german_sheet_writes_computed_numbers_the_german_way() {
+    let world = World::new("german-numbers");
+    let bundle = build_bundle(
+        full_brand_toml(),
+        full_look_toml(),
+        full_graphic_toml(),
+        full_tone_toml(),
+    );
+    let door = StaticDoor(serde_json::to_value(bundle.value()).unwrap());
+    let order: Order = serde_json::from_value(json!({
+        "contract": 1,
+        "order": OrderId::mint().unwrap(),
+        "kind": KIND_SHEET,
+        "language": "de",
+        "entries": {
+            "brand": "full-brand",
+            "look": "full-look",
+            "graphic": "full-graphic",
+            "tone": "full-tone"
+        },
+        "brief": {
+            "title": "Netzbericht",
+            "summary": "Zahlen eines Netzes.",
+            "sheets": [{
+                "id": "s1",
+                "name": "Blatt1",
+                "columns": [
+                    { "id": "k", "header": "Messung", "kind": "text" },
+                    { "id": "v", "header": "Wert", "kind": "number" },
+                    { "id": "p", "header": "Anteil", "kind": "percent" }
+                ],
+                "rows": [
+                    { "k": "Pakete", "v": 1234567.5, "p": 0.035 }
+                ]
+            }],
+            "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+        },
+        "requestedAt": "2026-12-28T19:30:00.000Z[Europe/Zurich]"
+    }))
+    .unwrap();
+    let slot = Arc::new(Mutex::new(None));
+    let capture_slot = Arc::clone(&slot);
+    let tools = stand_in_tools_with(move |plan, out_dir| {
+        *capture_slot.lock().unwrap() = Some(plan.clone());
+        build_stand_in_tool_output(plan, out_dir)
+    });
+    let mut env = world.env(&order, &door);
+    env.tools = Some(&tools);
+    let out = cgs::kit::run(&Excel::new(), &order, &env).unwrap();
+    assert_eq!(out.state, OrderState::Made, "{:?}", out.reasons);
+    let plan: WorkbookPlan = slot.lock().unwrap().take().unwrap();
+    let cells = &plan.sheets[0].cells;
+    let shown: Vec<&str> = cells.iter().map(|cell| cell.display.as_str()).collect();
+    for written in ["1.234.567,5", "3,5%"] {
+        assert!(shown.contains(&written), "{written} missing in {shown:?}");
+    }
+}

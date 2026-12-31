@@ -428,8 +428,8 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "cgs"
-version = "0.7.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=e5a8e7a621e699c6f0c8738c790c95b16110dc10#e5a8e7a621e699c6f0c8738c790c95b16110dc10"
+version = "0.8.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=d42b2927c08025d617ae17c7e837fd659672661e#d42b2927c08025d617ae17c7e837fd659672661e"
 dependencies = [
  "base64 0.23.1",
  "cal",
@@ -450,25 +450,26 @@ dependencies = [
 
 [[package]]
 name = "cgs-colour"
-version = "0.7.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=e5a8e7a621e699c6f0c8738c790c95b16110dc10#e5a8e7a621e699c6f0c8738c790c95b16110dc10"
+version = "0.8.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=d42b2927c08025d617ae17c7e837fd659672661e#d42b2927c08025d617ae17c7e837fd659672661e"
 
 [[package]]
 name = "cgs-design"
-version = "0.7.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=e5a8e7a621e699c6f0c8738c790c95b16110dc10#e5a8e7a621e699c6f0c8738c790c95b16110dc10"
+version = "0.8.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=d42b2927c08025d617ae17c7e837fd659672661e#d42b2927c08025d617ae17c7e837fd659672661e"
 dependencies = [
  "cgs",
  "cgs-colour",
  "cgs-tone",
+ "cnumber",
  "serde",
  "serde_json",
 ]
 
 [[package]]
 name = "cgs-tone"
-version = "0.7.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=e5a8e7a621e699c6f0c8738c790c95b16110dc10#e5a8e7a621e699c6f0c8738c790c95b16110dc10"
+version = "0.8.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=d42b2927c08025d617ae17c7e837fd659672661e#d42b2927c08025d617ae17c7e837fd659672661e"
 dependencies = [
  "serde",
  "serde_json",
@@ -533,6 +534,16 @@ name = "cmov"
 version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+
+[[package]]
+name = "cnumber"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f0725473ce6bea1365d1d2aff8b2c45e2ea017f10bf0f2ece1951a151aadf774"
+dependencies = [
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "codepage"

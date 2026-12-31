@@ -193,6 +193,7 @@ impl Generator for Excel {
 
         let mut adjustments = style.adjustments(!compiled.workbook_plan.model_checks.is_empty());
         adjustments.extend(style.faces_nobody_has(make.design, make.order.kind == KIND_MODEL));
+        adjustments.extend(style.numbers().1);
         Ok(Made {
             outputs: vec![
                 MadeOutput {

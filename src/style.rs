@@ -7,6 +7,7 @@ use cgs::descriptions::{EntryView, FieldAdjustment, MadeNotFollowed, Uses};
 use cgs::door::{Bundle, Usual};
 use cgs::faces;
 use cgs::noun::PersonNote;
+use cgs_design::number::{Compact, Form, Habit, Numbers};
 use cgs_design::words::has_affirmative_phrase;
 use cgs_design::{
     BrandTokens, DesignReader, Palette, PaletteOptions, PaletteRole, Shown, Spacing, SurfaceStyle,
@@ -199,6 +200,9 @@ pub struct ResolvedTableStyle {
     pub look: LookParams,
     pub graphic: GraphicParams,
     pub tone: ToneGuidance,
+    /// The language computed text is written in: the order's, else the tone's. A workbook's own
+    /// number formats are the spreadsheet program's and follow its reader.
+    pub language: Option<String>,
     pub entry_words: Vec<String>,
     pub used_fields: BTreeMap<String, Vec<String>>,
     pub not_followed: Vec<MadeNotFollowed>,
@@ -322,7 +326,12 @@ impl ResolvedTableStyle {
             &mut record.not_followed,
         );
 
+        let language = order_language
+            .map(str::to_owned)
+            .or_else(|| tone.language_tag.clone());
+
         Self {
+            language,
             description_name,
             colours: pal,
             brand,
@@ -333,6 +342,24 @@ impl ResolvedTableStyle {
             used_fields: record.used_fields,
             not_followed: record.not_followed,
         }
+    }
+
+    /// The writer of computed numbers, and what to tell where their language cannot be written
+    /// as the design asks.
+    pub fn numbers(&self) -> (Numbers, Option<FieldAdjustment>) {
+        let form = Form::named(&self.graphic.number_format).unwrap_or(Form::Plain);
+        // A sheet keeps its decimals (`1.50M`) and names the billion `G`.
+        let habit = Habit {
+            compact: Compact {
+                large_places: 2,
+                keep_zeros: true,
+                billion: 'G',
+                ..Habit::USUAL.compact
+            },
+            places: 3,
+            ..Habit::USUAL
+        };
+        Numbers::new(form, habit, self.language.as_deref())
     }
 
     /// Which said colours the workbook shows in another form. Only a model with checks says PASS

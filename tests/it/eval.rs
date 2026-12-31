@@ -1,10 +1,12 @@
 use std::collections::BTreeMap;
 
+use cgs_design::number::Numbers;
 use cgsx::brief::ColumnType;
 use cgsx::eval::{
     CellValue, GridCellInput, NamedTarget, evaluate_workbook, format_a1, format_cell_display,
-    format_number, parse_a1,
+    parse_a1,
 };
+use cgsx::style::ResolvedTableStyle;
 
 fn cell(col: u32, row: u32, val: CellValue) -> GridCellInput {
     GridCellInput {
@@ -111,20 +113,31 @@ fn a1_coordinates_and_number_formats_match_spec() {
     assert_eq!(format_a1(27, 12), "AA12");
     assert_eq!(parse_a1("$AA$12"), Some((27, 12)));
 
-    assert_eq!(format_number(123456.78, "grouped"), "123,456.78");
-    assert_eq!(format_number(0.045, "grouped"), "0.045");
-    assert_eq!(format_number(123456.78, "plain"), "123456.78");
-    assert_eq!(format_number(1500000.0, "compact-si"), "1.50M");
-    assert_eq!(format_number(1234.0, "scientific"), "1.234e3");
+    assert_eq!(shown(123456.78, "grouped"), "123,456.78");
+    assert_eq!(shown(0.045, "grouped"), "0.045");
+    assert_eq!(shown(123456.78, "plain"), "123456.78");
+    assert_eq!(shown(1500000.0, "compact-si"), "1.50M");
+    assert_eq!(shown(1234.0, "scientific"), "1.234e3");
     assert_eq!(
         format_cell_display(
             &CellValue::Number(0.035),
             ColumnType::Percent,
             None,
-            "grouped"
+            &numbers("grouped")
         ),
         "3.5%"
     );
+}
+
+/// The writer of an English workbook whose design asks for this form.
+fn numbers(number_format: &str) -> Numbers {
+    let mut style = ResolvedTableStyle::resolve(&BTreeMap::new(), &[]);
+    style.graphic.number_format = number_format.to_owned();
+    style.numbers().0
+}
+
+fn shown(value: f64, number_format: &str) -> String {
+    CellValue::Number(value).shown(&numbers(number_format))
 }
 
 #[test]

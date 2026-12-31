@@ -19,13 +19,13 @@ path = "tools/xlsxwriter/main.rs"
 
 [dependencies]
 # Root media kit, nouns, store, door, parts, tools, CLI.
-cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "e5a8e7a621e699c6f0c8738c790c95b16110dc10" }
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "d42b2927c08025d617ae17c7e837fd659672661e" }
 # Root colour math (sRGB/RGBA, WCAG 2 contrast, CVD, OKLab).
-cgs-colour = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "e5a8e7a621e699c6f0c8738c790c95b16110dc10" }
+cgs-colour = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "d42b2927c08025d617ae17c7e837fd659672661e" }
 # Reads cds descriptions for every kitchen: colours that fit each other, type, spacing, and what was not followed.
-cgs-design = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "e5a8e7a621e699c6f0c8738c790c95b16110dc10" }
+cgs-design = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "d42b2927c08025d617ae17c7e837fd659672661e" }
 # Root cdst tone reading, prompt instructions, and cdsq/checks/tone.toml code checks.
-cgs-tone = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "e5a8e7a621e699c6f0c8738c790c95b16110dc10" }
+cgs-tone = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "d42b2927c08025d617ae17c7e837fd659672661e" }
 # Real XLSX writer adapter (MIT OR Apache-2.0) for the `cgsx-xlsxwriter` tool binary.
 rust_xlsxwriter = "0.107"
 # Deterministic ZIP normalization and OOXML inspection (`zip` v9 matches `rust_xlsxwriter`/`calamine`).
@@ -40,7 +40,7 @@ serde_json = "1.0.154"
 
 [build-dependencies]
 # Stamps the commit into the binary so recipes pin the exact code that made them.
-cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "e5a8e7a621e699c6f0c8738c790c95b16110dc10" }
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "d42b2927c08025d617ae17c7e837fd659672661e" }
 
 [dev-dependencies]
 jsonschema = { version = "0.68", default-features = false }
