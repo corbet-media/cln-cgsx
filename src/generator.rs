@@ -191,6 +191,8 @@ impl Generator for Excel {
             .collect();
         let check_results = checks::unmeasured_entry_checks(make.entry_checks, &answered_ref);
 
+        let mut adjustments = style.adjustments(!compiled.workbook_plan.model_checks.is_empty());
+        adjustments.extend(style.faces_nobody_has(make.design, make.order.kind == KIND_MODEL));
         Ok(Made {
             outputs: vec![
                 MadeOutput {
@@ -221,7 +223,7 @@ impl Generator for Excel {
             prompt: None,
             seed: None,
             by: By::CODE,
-            adjustments: style.adjustments(!compiled.workbook_plan.model_checks.is_empty()),
+            adjustments,
             used_fields: style.used_fields,
             not_followed: style.not_followed,
             check_results,

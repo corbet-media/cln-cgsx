@@ -20,6 +20,7 @@ use cgsx::plan::{
     AttachedChart, PlannedCell, PlannedNamedRange, PlannedSheet, ToolMark, WorkbookPlan,
     XLSX_MEDIA_TYPE,
 };
+use cgsx::style::named_family;
 use cgsx::style::{BrandParams, GraphicParams, LookParams};
 use rust_xlsxwriter::{
     Color, DocProperties, ExcelDateTime, Format, FormatAlign, FormatBorder, Formula, Image, Note,
@@ -370,26 +371,11 @@ impl StylePalette {
 }
 
 fn require_real_font(stack: &[String], role: &str) -> Result<String> {
-    let generic = [
-        "sans-serif",
-        "serif",
-        "monospace",
-        "cursive",
-        "fantasy",
-        "system-ui",
-        "ui-sans-serif",
-        "ui-serif",
-        "ui-monospace",
-    ];
-    for entry in stack {
-        let trimmed = entry.trim();
-        if !trimmed.is_empty() && !generic.contains(&trimmed.to_ascii_lowercase().as_str()) {
-            return Ok(trimmed.to_owned());
-        }
-    }
-    Err(Refusal::invalid(format!(
-        "missing real font family in {role} ({stack:?}); cgsx-xlsxwriter never substitutes a silent fallback font"
-    )))
+    named_family(stack).map(str::to_owned).ok_or_else(|| {
+        Refusal::invalid(format!(
+            "missing real font family in {role} ({stack:?}); cgsx-xlsxwriter never substitutes a silent fallback font"
+        ))
+    })
 }
 
 fn parse_xlsx_color(hex: &str, field: &str) -> Result<Color> {

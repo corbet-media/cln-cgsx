@@ -1139,3 +1139,29 @@ fn a_said_signal_too_pale_for_text_is_told_where_it_is_shown() {
     let refusal = contradictory.colours.refuse_contradictions().unwrap_err();
     assert!(refusal.reason.contains("look.ink"), "{}", refusal.reason);
 }
+
+#[test]
+fn a_named_font_nobody_has_stays_in_the_workbook_and_is_told() {
+    let bundle = build_bundle(
+        full_brand_toml(),
+        full_look_toml(),
+        full_graphic_toml(),
+        full_tone_toml(),
+    );
+    let mut answer = bundle.value().clone();
+    answer["fontsWithoutFile"] = json!([
+        { "field": "look.body-face", "family": "inter" },
+        { "field": "look.mono-face", "family": "JetBrains Mono" }
+    ]);
+    let answer = Bundle::from_value(answer).unwrap();
+    let style = ResolvedTableStyle::resolve(&views_from(&answer), &[]);
+    let told = style.faces_nobody_has(&answer, false);
+    let fields: Vec<_> = told.iter().map(|a| a.field.as_str()).collect();
+    assert_eq!(fields, ["display-face", "body-face"]);
+    assert_eq!(
+        (told[1].requested.as_str(), told[1].rendered.as_str()),
+        ("Inter", "Inter")
+    );
+    assert_eq!(style.faces_nobody_has(&answer, true).len(), 3);
+    assert_eq!(style.faces_nobody_has(&bundle, true), []);
+}

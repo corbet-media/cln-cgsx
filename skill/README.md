@@ -23,6 +23,7 @@ description: Make deterministic tables (`table.sheet`) and financial models (`ta
 - **Mandatory fields**: `title`, `summary`, `sheets` (`columns`, `rows` unless `rough: true`), `rights` (`holder`, SPDX `license`, `territories`, `audience`), plus `currency` and `assumptions` for `table.model`.
 - **Formulas**: Start formula cells with `=` (e.g. `=SUM(B2:B5)`, `=Assumptions!C2*(1+growth_rate)`). Supported functions: `SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT`, `COUNTA`, `IF`, `AND`, `OR`, `NOT`, `ABS`, `ROUND`, `POWER`, `SQRT`, `LN`, `EXP`, `MOD`, `NPV`, `IRR`, `PMT`, `PV`, `FV`.
 - **`cds` categories**: Pass `entries` (`brand`, `look`, `graphic`, `tone`). Without entries, `cgsx` uses `cgsx-neutral-light`. Unfollowed fields are reported in `notFollowed`.
+- **Fonts**: the workbook names the look's faces and carries none. A name no shelf has a file for stays and is told in `adjustments`: whoever opens the file without that font sees another one.
 - **Marks**: Every work emits `sheet:<id>` and `cell-range:<sheet>!<range>` place marks (`MarkKind::Place`).
 - **Rough wholes**: Set `"rough": true` on the order for structure + marks (and rough `graphic.chart` parts) without spending.
 

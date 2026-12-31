@@ -4,7 +4,8 @@
 use std::collections::BTreeMap;
 
 use cgs::descriptions::{EntryView, FieldAdjustment, MadeNotFollowed, Uses};
-use cgs::door::Usual;
+use cgs::door::{Bundle, Usual};
+use cgs::faces;
 use cgs::noun::PersonNote;
 use cgs_design::words::has_affirmative_phrase;
 use cgs_design::{
@@ -16,6 +17,15 @@ use serde_json::{Value, json};
 
 use crate::tone::{self, ToneGuidance};
 use crate::usual;
+
+/// The first name of a font stack that is a family: what a workbook can name, where `sans-serif`
+/// asks for none.
+pub fn named_family(stack: &[String]) -> Option<&str> {
+    stack
+        .iter()
+        .map(|name| name.trim())
+        .find(|name| !name.is_empty() && !faces::is_generic(name))
+}
 
 pub const NEUTRAL_DESCRIPTION: &str = "cgs-neutral-light";
 
@@ -337,6 +347,37 @@ impl ResolvedTableStyle {
             shown.push(Shown::Mark(PaletteRole::Border));
         }
         self.colours.adjustments(&shown)
+    }
+
+    /// The faces the workbook names that nobody has: no shelf holds or stands for the family. A
+    /// workbook carries no font, so the name stays and is told. The monospace face is written
+    /// only into a model's sheets.
+    pub fn faces_nobody_has(&self, design: &Bundle, model: bool) -> Vec<FieldAdjustment> {
+        let without: Vec<&str> = design.families_without_file().collect();
+        [
+            ("display-face", &self.look.display_face, true),
+            ("body-face", &self.look.body_face, true),
+            ("mono-face", &self.look.mono_face, model),
+        ]
+        .into_iter()
+        .filter(|(_, _, written)| *written)
+        .filter_map(|(field, stack, _)| {
+            let name = named_family(stack)?;
+            without
+                .iter()
+                .any(|family| family.eq_ignore_ascii_case(name))
+                .then(|| FieldAdjustment {
+                    category: "look".to_owned(),
+                    field: field.to_owned(),
+                    requested: name.to_owned(),
+                    rendered: name.to_owned(),
+                    reason: format!(
+                        "no shelf has a file of {name}; the workbook names it, and a reader \
+                         without it shows another font"
+                    ),
+                })
+        })
+        .collect()
     }
 
     pub fn sheet_ground(&self) -> Option<&str> {
