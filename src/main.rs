@@ -3,7 +3,6 @@
 
 #![forbid(unsafe_code)]
 
-use std::path::Path;
 use std::process::ExitCode;
 
 use cgsx::generator::Excel;
@@ -30,47 +29,9 @@ fn main() -> ExitCode {
             print_usage();
             ExitCode::SUCCESS
         }
-        ["schema", "--write"] => {
-            if let Err(e) = std::fs::create_dir_all("schema") {
-                eprintln!("schema: {e}");
-                return ExitCode::FAILURE;
-            }
-            for (name, text) in cgsx::brief::schema_files() {
-                let path = Path::new("schema").join(name);
-                if let Err(e) = std::fs::write(&path, text) {
-                    eprintln!("{}: {e}", path.display());
-                    return ExitCode::FAILURE;
-                }
-            }
-            ExitCode::SUCCESS
-        }
-        ["schema", "--check"] => {
-            for (name, expected) in cgsx::brief::schema_files() {
-                let path = Path::new("schema").join(name);
-                match std::fs::read_to_string(&path) {
-                    Ok(actual) if actual == expected => {}
-                    Ok(_) => {
-                        eprintln!("stale schema: {}", path.display());
-                        return ExitCode::from(3);
-                    }
-                    Err(e) => {
-                        eprintln!("{}: {e}", path.display());
-                        return ExitCode::FAILURE;
-                    }
-                }
-            }
-            ExitCode::SUCCESS
-        }
-        ["schema", kind] => match cgsx::brief::schema_for(kind) {
-            Ok(val) => {
-                println!("{val:#}");
-                ExitCode::SUCCESS
-            }
-            Err(r) => {
-                eprintln!("{}", serde_json::to_string(&r).unwrap_or(r.reason));
-                ExitCode::FAILURE
-            }
-        },
+        ["schema", what] => cgs::cli::schema_command(what, cgsx::brief::schema_files, |kind| {
+            cgsx::brief::schema_for(kind).map_err(|r| serde_json::to_string(&r).unwrap_or(r.reason))
+        }),
         [
             "info" | "read" | "list" | "find" | "parts" | "note" | "offer" | "pick" | "plan"
             | "send" | "approve" | "manifest" | "reasons" | "convert" | "propose" | "conform",

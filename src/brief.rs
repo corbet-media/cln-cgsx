@@ -3,7 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use cgs::noun::{Rights, ThirdParty};
+pub use cgs::rights::{BriefRights, BriefThirdParty};
 use cgs::{Refusal, Result};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -11,84 +11,6 @@ use serde_json::{Map, Value};
 
 pub const KIND_SHEET: &str = "table.sheet";
 pub const KIND_MODEL: &str = "table.model";
-
-/// Third-party rights entry declared on the brief.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-#[serde(deny_unknown_fields)]
-pub struct BriefThirdParty {
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub what: String,
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub license: String,
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub source: String,
-}
-
-/// Rights carried into `CreationInfo.rights`, stated explicitly by whoever orders.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct BriefRights {
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub holder: String,
-    /// An SPDX licence expression.
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub license: String,
-    /// ISO 3166-1 alpha-2 codes, or `001` for the world.
-    #[schemars(length(min = 1))]
-    pub territories: Vec<String>,
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub audience: String,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub third_party: Vec<BriefThirdParty>,
-}
-
-impl BriefRights {
-    fn collect_faults(&self, faults: &mut Vec<String>) {
-        if self.holder.trim().is_empty() {
-            faults.push("rights.holder: must not be blank (state the rights holder)".to_owned());
-        }
-        if self.license.trim().is_empty() {
-            faults.push("rights.license: must not be blank (state an SPDX licence)".to_owned());
-        }
-        if self.audience.trim().is_empty() {
-            faults.push("rights.audience: must not be blank (state intended audience)".to_owned());
-        }
-        if self.territories.is_empty() || self.territories.iter().any(|t| t.trim().is_empty()) {
-            faults.push(
-                "rights.territories: list at least one territory (e.g. [\"001\"])".to_owned(),
-            );
-        }
-        for (i, tp) in self.third_party.iter().enumerate() {
-            if tp.what.trim().is_empty() {
-                faults.push(format!("rights.thirdParty[{i}].what: must not be blank"));
-            }
-            if tp.license.trim().is_empty() {
-                faults.push(format!("rights.thirdParty[{i}].license: must not be blank"));
-            }
-            if tp.source.trim().is_empty() {
-                faults.push(format!("rights.thirdParty[{i}].source: must not be blank"));
-            }
-        }
-    }
-
-    pub fn to_cgs_rights(&self) -> Rights {
-        Rights {
-            holder: self.holder.clone(),
-            license: self.license.clone(),
-            territories: self.territories.clone(),
-            audience: self.audience.clone(),
-            third_party: self
-                .third_party
-                .iter()
-                .map(|tp| ThirdParty {
-                    what: tp.what.clone(),
-                    license: tp.license.clone(),
-                    source: tp.source.clone(),
-                })
-                .collect(),
-        }
-    }
-}
 
 /// Output format for the code-computed `table` role (`KINDS.md`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

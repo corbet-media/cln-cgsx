@@ -1,14 +1,11 @@
 //! The `cgsx` implementation of `cgs::kit::Generator`.
 
 use std::collections::BTreeMap;
-use std::os::unix::fs::DirBuilderExt as _;
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::time::{SystemTime, UNIX_EPOCH};
 
 use cgs::descriptions::Uses;
 use cgs::kit::{Check, Generator, Made, MadeOutput, Make};
 use cgs::noun::{By, Declaration, Determinism, KindDecl, MarkDecl, MarkKind, Styles};
+use cgs::process::TempDir;
 use cgs::tools::ToolCatalog;
 use cgs::{CONTRACT, Refusal, Result};
 use serde_json::{Map, json};
@@ -22,47 +19,6 @@ pub const USES_TOML: &str = include_str!("../uses.toml");
 pub const MISTAKES_MD: &str = include_str!("../skill/mistakes.md");
 pub const TOOLS_DEFAULT_TOML: &str = include_str!("../tools/default.toml");
 pub const XLSXWRITER_TOOL_TOML: &str = include_str!("../tools/xlsxwriter/tool.toml");
-
-struct TempDir(PathBuf);
-
-impl TempDir {
-    fn new(label: &str) -> Result<Self> {
-        static NEXT: AtomicU64 = AtomicU64::new(0);
-        let base = std::env::temp_dir();
-        let stamp = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .map_or(0, |d| d.as_nanos());
-        for _ in 0..64 {
-            let id = NEXT.fetch_add(1, Ordering::Relaxed);
-            let path = base.join(format!(
-                "cgsx-{label}-{}-{stamp:x}-{id}",
-                std::process::id()
-            ));
-            let mut builder = std::fs::DirBuilder::new();
-            builder.mode(0o700);
-            match builder.create(&path) {
-                Ok(()) => return Ok(Self(path)),
-                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
-                Err(e) => {
-                    return Err(Refusal::unavailable(format!("{}: {e}", path.display())));
-                }
-            }
-        }
-        Err(Refusal::unavailable(
-            "could not allocate an exclusive temporary directory",
-        ))
-    }
-
-    fn path(&self) -> &Path {
-        &self.0
-    }
-}
-
-impl Drop for TempDir {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
-}
 
 /// Exact tables and financial models (`table.sheet`, `table.model`). Numbers and formulas are
 /// computed by code; the `.xlsx` workbook file is built through the root's `ToolsPort`.

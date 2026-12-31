@@ -23,6 +23,7 @@ use crate::plan::{
     AttachedChart, EvaluatedModelCheck, PlannedSheet, XLSX_MEDIA_TYPE, expected_sheets,
 };
 use crate::style::{ResolvedTableStyle, resolved_entries};
+use cgs::noun::cdsq_answer as ans;
 
 pub const CHECKS: [(&str, ReasonCode); 14] = [
     ("x.format", ReasonCode::Format),
@@ -44,14 +45,6 @@ pub const CHECKS: [(&str, ReasonCode); 14] = [
 const EXCEL_ERRORS: [&str; 7] = [
     "#CIRC!", "#DIV/0!", "#REF!", "#VALUE!", "#NAME?", "#N/A", "#NUM!",
 ];
-
-fn ans(category: &str, field: &str, measure: &str) -> CdsqAnswer {
-    CdsqAnswer {
-        category: category.to_owned(),
-        field: field.to_owned(),
-        measure: Some(measure.to_owned()),
-    }
-}
 
 pub fn cdsq_answers(id: &str) -> Vec<CdsqAnswer> {
     match id {
@@ -102,14 +95,7 @@ pub fn cdsq_answers(id: &str) -> Vec<CdsqAnswer> {
 }
 
 pub fn declared() -> Vec<CheckDecl> {
-    CHECKS
-        .iter()
-        .map(|&(id, code)| CheckDecl {
-            id: id.to_owned(),
-            code,
-            answers: cdsq_answers(id),
-        })
-        .collect()
+    cgs::noun::declared_checks(&CHECKS, cdsq_answers)
 }
 
 struct XCheck(&'static str, ReasonCode);
@@ -382,7 +368,7 @@ fn check_format(made: &Made) -> Finding {
         }
     }
 
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_bounds(made: &Made, make: &Make<'_>) -> Finding {
@@ -428,7 +414,7 @@ fn check_bounds(made: &Made, make: &Make<'_>) -> Finding {
         }
     }
 
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_marks(made: &Made, make: &Make<'_>) -> Finding {
@@ -465,7 +451,7 @@ fn check_marks(made: &Made, make: &Make<'_>) -> Finding {
             ));
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_formulas(made: &Made, make: &Make<'_>, style: &ResolvedTableStyle) -> Finding {
@@ -1316,7 +1302,7 @@ fn check_brand_text(
         }
     }
 
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_charts(made: &Made, make: &Make<'_>) -> Finding {
@@ -1346,7 +1332,7 @@ fn check_charts(made: &Made, make: &Make<'_>) -> Finding {
             ));
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_tone_field(
@@ -1624,14 +1610,6 @@ fn extract_argb_colors(xml: &str) -> Vec<String> {
         }
     }
     out
-}
-
-fn faults_to_finding(faults: Vec<Fault>) -> Finding {
-    if faults.is_empty() {
-        Finding::Pass
-    } else {
-        Finding::Faults(faults)
-    }
 }
 
 struct StyleFont {

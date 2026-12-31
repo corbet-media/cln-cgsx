@@ -428,8 +428,8 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "cgs"
-version = "0.4.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811#ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811"
+version = "0.5.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
 dependencies = [
  "cal",
  "cgse",
@@ -448,13 +448,13 @@ dependencies = [
 
 [[package]]
 name = "cgs-colour"
-version = "0.4.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811#ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811"
+version = "0.5.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
 
 [[package]]
 name = "cgs-design"
-version = "0.4.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811#ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811"
+version = "0.5.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
 dependencies = [
  "cgs",
  "cgs-colour",
@@ -465,8 +465,8 @@ dependencies = [
 
 [[package]]
 name = "cgs-tone"
-version = "0.4.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811#ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811"
+version = "0.5.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
 dependencies = [
  "serde",
  "serde_json",
