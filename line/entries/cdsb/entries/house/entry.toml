@@ -1,0 +1,7 @@
+contract = 1
+about = "House brand"
+
+[fields]
+display-name = "House & Co"
+slogan = "Numbers checked"
+short-name = "HC"

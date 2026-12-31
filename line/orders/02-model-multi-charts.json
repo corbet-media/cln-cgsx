@@ -1,0 +1,83 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000302",
+  "kind": "table.model",
+  "entries": {
+    "brand": "house",
+    "look": "house-light",
+    "graphic": "house-chart",
+    "tone": "house-tone"
+  },
+  "brief": {
+    "title": "Three-year unit forecast",
+    "summary": "Seat and revenue growth checked by code with bar and line charts.",
+    "tableFormat": "json",
+    "currency": "EUR",
+    "assumptions": [
+      { "id": "start_seats", "label": "Starting seats", "value": 100, "unit": "seats" },
+      { "id": "seat_growth", "label": "Annual growth", "value": 0.25, "unit": "ratio" },
+      { "id": "seat_price", "label": "Annual price", "value": 240, "unit": "EUR" }
+    ],
+    "sheets": [
+      {
+        "id": "forecast",
+        "name": "Forecast",
+        "purpose": "Annual seats and revenue",
+        "columns": [
+          { "id": "year", "header": "Year", "kind": "integer" },
+          { "id": "seats", "header": "Seats", "kind": "integer" },
+          { "id": "arr", "header": "Revenue", "kind": "currency" }
+        ],
+        "rows": [
+          { "year": 1, "seats": "=start_seats", "arr": "=B2*seat_price" },
+          { "year": 2, "seats": "=ROUND(B2*(1+seat_growth),0)", "arr": "=B3*seat_price" },
+          { "year": 3, "seats": "=ROUND(B3*(1+seat_growth),0)", "arr": "=B4*seat_price" }
+        ],
+        "totals": [
+          {
+            "label": "Total",
+            "cells": { "arr": "=SUM(C2:C4)" }
+          }
+        ]
+      }
+    ],
+    "checks": [
+      { "id": "positive-arr", "label": "Positive total revenue", "formula": "=Forecast!C5>0", "expect": "true" }
+    ],
+    "charts": [
+      {
+        "role": "arr-bar",
+        "chart": "bar",
+        "title": "Annual recurring revenue rose cleanly",
+        "takeaway": "Revenue grew 56% over three years",
+        "sheet": "Forecast",
+        "xColumn": "year",
+        "series": [
+          { "name": "Revenue", "yColumn": "arr", "highlight": true }
+        ],
+        "yLabel": "EUR",
+        "ordered": true
+      },
+      {
+        "role": "seats-line",
+        "chart": "line",
+        "title": "Paid seats compounded annually",
+        "takeaway": "Seats expanded from 100 to 156",
+        "sheet": "Forecast",
+        "xColumn": "year",
+        "series": [
+          { "name": "Seats", "yColumn": "seats", "highlight": true }
+        ],
+        "yLabel": "Seats",
+        "ordered": true
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-28T22:21:00.000Z[UTC]"
+}

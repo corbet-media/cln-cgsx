@@ -1,0 +1,117 @@
+{
+  "usual": {
+    "graphic": {
+      "arrowhead": "solid-triangle",
+      "aspect": "auto",
+      "canvas-ground": "look-ground",
+      "canvas-width": 640,
+      "colour-strategy": "multi-series",
+      "connector-routing": "step-rounded",
+      "container-style": "outlined-band",
+      "curve-interpolation": "linear",
+      "dash-style": "solid",
+      "element-gap": 12,
+      "fill-opacity": 100,
+      "flow-direction": "left-to-right",
+      "geometry": "geometric",
+      "gridlines": "value-axis",
+      "label-backing": "none",
+      "label-placement": "direct",
+      "legend-position": "top",
+      "line-cap": "round",
+      "line-join": "round",
+      "mark-contrast-min": 3,
+      "node-shape": "rectangle",
+      "number-format": "grouped",
+      "padding": 24,
+      "point-markers": "sparse",
+      "projection": "flat",
+      "source-line": "footer-split",
+      "spines": [
+        "bottom"
+      ],
+      "stroke-width": 2,
+      "ticks": "none",
+      "title-align": "left",
+      "zero-baseline": "always-for-length"
+    },
+    "look": {
+      "accent": "#1d4ed8",
+      "accent-ink": "#ffffff",
+      "body-face": [
+        "Noto Sans",
+        "sans-serif"
+      ],
+      "border": "#64748b",
+      "border-style": "solid",
+      "border-width": 1,
+      "contrast-min": 4.5,
+      "danger": "#7f1d1d",
+      "display-face": [
+        "Noto Sans",
+        "sans-serif"
+      ],
+      "elevation": "hairline",
+      "ground": "#ffffff",
+      "info": "#0369a1",
+      "ink": "#0f172a",
+      "ink-muted": "#475569",
+      "line-height": 1.4,
+      "line-height-display": 1.2,
+      "mono-face": [
+        "Noto Sans Mono",
+        "monospace"
+      ],
+      "palette": [
+        "#2563eb",
+        "#d97706",
+        "#115e59",
+        "#581c87"
+      ],
+      "pattern": "none",
+      "polarity": "light",
+      "radius": 4,
+      "space-base": 8,
+      "space-steps": [
+        0.5,
+        1,
+        1.5,
+        2,
+        3,
+        4,
+        6
+      ],
+      "success": "#0f766e",
+      "surface": "#f8fafc",
+      "surface-alt": "#f1f5f9",
+      "tracking-display": 0,
+      "type-base": 13,
+      "type-ratio": 1.25,
+      "warning": "#b45309",
+      "weight-body": 400,
+      "weight-display": 700
+    }
+  },
+  "usualDark": {
+    "look": {
+      "accent": "#38bdf8",
+      "accent-ink": "#0f172a",
+      "border": "#64748b",
+      "danger": "#f87171",
+      "ground": "#0f172a",
+      "info": "#7dd3fc",
+      "ink": "#f8fafc",
+      "ink-muted": "#94a3b8",
+      "palette": [
+        "#3ca6e0",
+        "#eeda38",
+        "#f6ac18",
+        "#ba6892"
+      ],
+      "success": "#2dd4bf",
+      "surface": "#1e293b",
+      "surface-alt": "#172033",
+      "warning": "#fbbf24"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000301",
+  "kind": "table.sheet",
+  "entries": {
+    "graphic": "house-chart"
+  },
+  "brief": {
+    "title": "Quarterly revenue with bar chart",
+    "summary": "Regional product revenue across Q1-Q3 with an embedded graphic.chart bar chart.",
+    "tableFormat": "csv",
+    "currency": "CHF",
+    "sheets": [
+      {
+        "id": "revenue",
+        "name": "Revenue",
+        "purpose": "Quarterly revenue",
+        "columns": [
+          { "id": "quarter", "header": "Quarter", "kind": "text" },
+          { "id": "rev", "header": "Revenue", "kind": "currency" }
+        ],
+        "rows": [
+          { "quarter": "Q1", "rev": 120000 },
+          { "quarter": "Q2", "rev": 145000 },
+          { "quarter": "Q3", "rev": 168000 }
+        ],
+        "totals": [
+          {
+            "label": "Total",
+            "cells": { "rev": "=SUM(B2:B4)" }
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "role": "revenue-bar",
+        "chart": "bar",
+        "title": "Revenue grew across three quarters",
+        "takeaway": "Q3 rose 40% over Q1",
+        "sheet": "Revenue",
+        "xColumn": "quarter",
+        "series": [
+          { "name": "Revenue", "yColumn": "rev", "highlight": true }
+        ],
+        "yLabel": "CHF",
+        "ordered": true
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-28T22:20:00.000Z[UTC]"
+}

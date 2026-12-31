@@ -1,0 +1,14 @@
+contract = 1
+name = "xlsxwriter"
+version = "0.106.0"
+license = "MIT OR Apache-2.0"
+state = "ready"
+needs = []
+kinds = ["table.sheet", "table.model"]
+
+[uses.further]
+"graphic.canvas-width" = "Adjusts default OOXML pixel column width bucket alongside sheet.columns[].width."
+"graphic.element-gap" = "Separates table data from embedded chart images by proportional blank rows."
+
+[uses.less_far]
+"graphic.fill-opacity" = "Toggles alternating zebra-row shading (>= 50% enabled, < 50% off); OOXML cell fills have no partial alpha."

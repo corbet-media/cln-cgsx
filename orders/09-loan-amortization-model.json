@@ -1,0 +1,41 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000209",
+  "kind": "table.model",
+  "brief": {
+    "title": "Fixed-rate loan payment model with rate scenarios",
+    "summary": "Monthly debt service using PMT across base, low-rate, and high-rate scenarios.",
+    "tableFormat": "csv",
+    "currency": "EUR",
+    "assumptions": [
+      { "id": "principal", "label": "Loan principal", "value": 250000, "unit": "EUR" },
+      { "id": "annual_rate", "label": "Annual interest rate", "value": 0.045, "unit": "ratio" },
+      { "id": "months", "label": "Term in months", "value": 120, "unit": "months" }
+    ],
+    "sheets": [
+      {
+        "id": "service",
+        "name": "DebtService",
+        "purpose": "Monthly payment and total interest summary",
+        "columns": [
+          { "id": "item", "header": "Item", "kind": "text" },
+          { "id": "amount", "header": "EUR", "kind": "currency" }
+        ],
+        "rows": [
+          { "item": "Monthly Payment", "amount": "=-PMT(annual_rate/12,months,principal)" },
+          { "item": "Total Payments", "amount": "=B2*months" },
+          { "item": "Total Interest", "amount": "=B3-principal" }
+        ]
+      }
+    ],
+    "scenarios": [
+      { "name": "Low Rate (3.0%)", "overrides": { "annual_rate": 0.03 } },
+      { "name": "High Rate (6.0%)", "overrides": { "annual_rate": 0.06 } }
+    ],
+    "checks": [
+      { "id": "reconcile-principal", "label": "Payments equal principal plus interest", "formula": "=DebtService!B3-principal-DebtService!B4", "expect": "zero" }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-28T22:18:00.000Z[UTC]"
+}

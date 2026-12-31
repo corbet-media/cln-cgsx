@@ -1,0 +1,58 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000201",
+  "kind": "table.sheet",
+  "brief": {
+    "title": "Quarterly product revenue",
+    "summary": "Regional product revenue across Q1-Q4 with line totals and averages.",
+    "tableFormat": "csv",
+    "currency": "CHF",
+    "sheets": [
+      {
+        "id": "revenue",
+        "name": "Revenue",
+        "purpose": "Quarterly revenue by region",
+        "columns": [
+          { "id": "region", "header": "Region", "kind": "text" },
+          { "id": "q1", "header": "Q1", "kind": "currency" },
+          { "id": "q2", "header": "Q2", "kind": "currency" },
+          { "id": "q3", "header": "Q3", "kind": "currency" },
+          { "id": "q4", "header": "Q4", "kind": "currency" },
+          { "id": "total", "header": "Annual Total", "kind": "currency" }
+        ],
+        "rows": [
+          { "region": "DACH", "q1": 120000, "q2": 135000, "q3": 142000, "q4": 168000, "total": "=SUM(B2:E2)" },
+          { "region": "Nordics", "q1": 64000, "q2": 71000, "q3": 75500, "q4": 88000, "total": "=SUM(B3:E3)" },
+          { "region": "Benelux", "q1": 48000, "q2": 52000, "q3": 54000, "q4": 61000, "total": "=SUM(B4:E4)" }
+        ],
+        "totals": [
+          {
+            "label": "Total",
+            "cells": {
+              "q1": "=SUM(B2:B4)",
+              "q2": "=SUM(C2:C4)",
+              "q3": "=SUM(D2:D4)",
+              "q4": "=SUM(E2:E4)",
+              "total": "=SUM(F2:F4)"
+            }
+          },
+          {
+            "label": "Regional Average",
+            "cells": {
+              "q1": "=AVERAGE(B2:B4)",
+              "q2": "=AVERAGE(C2:C4)",
+              "q3": "=AVERAGE(D2:D4)",
+              "q4": "=AVERAGE(E2:E4)",
+              "total": "=AVERAGE(F2:F4)"
+            }
+          }
+        ],
+        "namedRanges": [
+          { "name": "AnnualRevenue", "range": "F2:F4", "words": "Annual totals per region" }
+        ]
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-28T22:10:00.000Z[UTC]"
+}

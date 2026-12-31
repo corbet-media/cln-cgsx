@@ -1,0 +1,8 @@
+contract = 1
+about = "House chart graphic"
+
+[fields]
+look = "house-light"
+number-format = "grouped"
+mark-contrast-min = 3.0
+colour-strategy = "accent-highlight"

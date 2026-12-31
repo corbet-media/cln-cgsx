@@ -1,0 +1,62 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000203",
+  "kind": "table.sheet",
+  "brief": {
+    "title": "Department operating budget",
+    "summary": "Multi-sheet operating budget linking Income and Expenses into a Summary sheet.",
+    "tableFormat": "csv",
+    "currency": "EUR",
+    "sheets": [
+      {
+        "id": "income",
+        "name": "Income",
+        "purpose": "Revenue streams",
+        "columns": [
+          { "id": "item", "header": "Item", "kind": "text" },
+          { "id": "amount", "header": "Amount (EUR)", "kind": "currency" }
+        ],
+        "rows": [
+          { "item": "Subscriptions", "amount": 240000 },
+          { "item": "Consulting", "amount": 85000 }
+        ],
+        "totals": [
+          { "label": "Total Income", "cells": { "amount": "=SUM(B2:B3)" } }
+        ]
+      },
+      {
+        "id": "expenses",
+        "name": "Expenses",
+        "purpose": "Operating cost lines",
+        "columns": [
+          { "id": "item", "header": "Category", "kind": "text" },
+          { "id": "amount", "header": "Amount (EUR)", "kind": "currency" }
+        ],
+        "rows": [
+          { "item": "Staffing", "amount": 180000 },
+          { "item": "Infrastructure", "amount": 36000 },
+          { "item": "Operations", "amount": 24000 }
+        ],
+        "totals": [
+          { "label": "Total Expenses", "cells": { "amount": "=SUM(B2:B4)" } }
+        ]
+      },
+      {
+        "id": "summary",
+        "name": "Summary",
+        "purpose": "Cross-sheet net surplus summary",
+        "columns": [
+          { "id": "metric", "header": "Metric", "kind": "text" },
+          { "id": "value", "header": "EUR", "kind": "currency" }
+        ],
+        "rows": [
+          { "metric": "Total Income", "value": "=Income!B4" },
+          { "metric": "Total Expenses", "value": "=Expenses!B5" },
+          { "metric": "Net Surplus", "value": "=B2-B3" }
+        ]
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-28T22:12:00.000Z[UTC]"
+}

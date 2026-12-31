@@ -1,0 +1,54 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000208",
+  "kind": "table.model",
+  "brief": {
+    "title": "Equipment investment NPV and IRR",
+    "summary": "Five-year discounted cashflow model evaluating capital equipment purchase.",
+    "tableFormat": "json",
+    "currency": "USD",
+    "assumptions": [
+      { "id": "capex", "label": "Initial equipment outlay", "value": 100000, "unit": "USD" },
+      { "id": "annual_saving", "label": "Annual operating saving", "value": 34000, "unit": "USD" },
+      { "id": "discount_rate", "label": "Cost of capital", "value": 0.08, "unit": "ratio" }
+    ],
+    "sheets": [
+      {
+        "id": "cashflows",
+        "name": "Cashflows",
+        "purpose": "Year 0-5 net cashflows",
+        "columns": [
+          { "id": "year", "header": "Year", "kind": "integer" },
+          { "id": "cashflow", "header": "Net Cashflow", "kind": "currency" }
+        ],
+        "rows": [
+          { "year": 0, "cashflow": "=-capex" },
+          { "year": 1, "cashflow": "=annual_saving" },
+          { "year": 2, "cashflow": "=annual_saving" },
+          { "year": 3, "cashflow": "=annual_saving" },
+          { "year": 4, "cashflow": "=annual_saving" },
+          { "year": 5, "cashflow": "=annual_saving" }
+        ]
+      },
+      {
+        "id": "valuation",
+        "name": "Valuation",
+        "purpose": "NPV and IRR metrics",
+        "columns": [
+          { "id": "metric", "header": "Metric", "kind": "text" },
+          { "id": "value", "header": "Value", "kind": "number" }
+        ],
+        "rows": [
+          { "metric": "NPV (USD)", "value": "=Cashflows!B2+NPV(discount_rate,Cashflows!B3:B7)" },
+          { "metric": "IRR", "value": "=IRR(Cashflows!B2:B7)" }
+        ]
+      }
+    ],
+    "checks": [
+      { "id": "positive-npv", "label": "NPV exceeds zero", "formula": "=Valuation!B2>0", "expect": "true" },
+      { "id": "irr-hurdle", "label": "IRR exceeds discount rate", "formula": "=Valuation!B3>discount_rate", "expect": "true" }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-28T22:17:00.000Z[UTC]"
+}

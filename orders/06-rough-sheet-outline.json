@@ -1,0 +1,31 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000206",
+  "kind": "table.sheet",
+  "rough": true,
+  "brief": {
+    "title": "Rough campaign cost ledger",
+    "summary": "Column structure and named range marks for rough ledger.",
+    "tableFormat": "csv",
+    "currency": "USD",
+    "sheets": [
+      {
+        "id": "ledger",
+        "name": "Ledger",
+        "purpose": "Channel spend and conversions",
+        "columns": [
+          { "id": "channel", "header": "Channel", "kind": "text" },
+          { "id": "spend", "header": "Spend", "kind": "currency" },
+          { "id": "leads", "header": "Leads", "kind": "integer" },
+          { "id": "cpl", "header": "Cost per Lead", "kind": "currency" }
+        ],
+        "rows": [],
+        "namedRanges": [
+          { "name": "LedgerBody", "range": "A1:D10", "words": "Placeholder ledger block" }
+        ]
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-28T22:15:00.000Z[UTC]"
+}

@@ -1,0 +1,9 @@
+contract = 1
+
+[kind."table.sheet"]
+tool = "xlsxwriter"
+reason = "Writes deterministic OOXML spreadsheets in pure Rust without external office runtimes."
+
+[kind."table.model"]
+tool = "xlsxwriter"
+reason = "Writes deterministic multi-sheet models with cached Rust-evaluated formula values."

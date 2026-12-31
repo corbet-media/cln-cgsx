@@ -1,0 +1,31 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000205",
+  "kind": "table.sheet",
+  "words": "Use dark mode with compact-si numbers for the regional traffic sheet.",
+  "brief": {
+    "title": "Monthly visits by country",
+    "summary": "Page visits formatted according to person's words override.",
+    "tableFormat": "csv",
+    "sheets": [
+      {
+        "id": "traffic",
+        "name": "Traffic",
+        "purpose": "Monthly visits and conversions",
+        "columns": [
+          { "id": "country", "header": "Country", "kind": "text" },
+          { "id": "visits", "header": "Visits", "kind": "integer" },
+          { "id": "signups", "header": "Signups", "kind": "integer" },
+          { "id": "conv", "header": "Conversion", "kind": "percent" }
+        ],
+        "rows": [
+          { "country": "CH", "visits": 48500, "signups": 1940, "conv": "=C2/B2" },
+          { "country": "DE", "visits": 182000, "signups": 6370, "conv": "=C3/B3" },
+          { "country": "AT", "visits": 31000, "signups": 1085, "conv": "=C4/B4" }
+        ]
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-28T22:14:00.000Z[UTC]"
+}

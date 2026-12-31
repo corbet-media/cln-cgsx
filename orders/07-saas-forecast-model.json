@@ -1,0 +1,50 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000207",
+  "kind": "table.model",
+  "brief": {
+    "title": "Three-year SaaS unit forecast",
+    "summary": "Recurring revenue driven by starting seats, annual growth, and seat price.",
+    "tableFormat": "csv",
+    "currency": "CHF",
+    "assumptions": [
+      { "id": "start_seats", "label": "Starting paid seats", "value": 120, "unit": "seats" },
+      { "id": "annual_growth", "label": "Annual seat growth", "value": 0.35, "unit": "ratio" },
+      { "id": "price_per_seat", "label": "Annual price per seat", "value": 240, "unit": "CHF" },
+      { "id": "gross_margin", "label": "Gross margin ratio", "value": 0.82, "unit": "ratio" }
+    ],
+    "sheets": [
+      {
+        "id": "revenue",
+        "name": "Revenue",
+        "purpose": "Three-year ARR and gross profit schedule",
+        "columns": [
+          { "id": "year", "header": "Year", "kind": "integer" },
+          { "id": "seats", "header": "Paid Seats", "kind": "integer" },
+          { "id": "arr", "header": "ARR", "kind": "currency" },
+          { "id": "gross_profit", "header": "Gross Profit", "kind": "currency" }
+        ],
+        "rows": [
+          { "year": 1, "seats": "=start_seats", "arr": "=B2*price_per_seat", "gross_profit": "=C2*gross_margin" },
+          { "year": 2, "seats": "=ROUND(B2*(1+annual_growth),0)", "arr": "=B3*price_per_seat", "gross_profit": "=C3*gross_margin" },
+          { "year": 3, "seats": "=ROUND(B3*(1+annual_growth),0)", "arr": "=B4*price_per_seat", "gross_profit": "=C4*gross_margin" }
+        ],
+        "totals": [
+          {
+            "label": "3-Year Cumulative",
+            "cells": {
+              "arr": "=SUM(C2:C4)",
+              "gross_profit": "=SUM(D2:D4)"
+            }
+          }
+        ]
+      }
+    ],
+    "checks": [
+      { "id": "positive-arr", "label": "Cumulative ARR is positive", "formula": "=Revenue!C5>0", "expect": "true" },
+      { "id": "margin-bound", "label": "Gross profit below ARR", "formula": "=Revenue!D5<Revenue!C5", "expect": "true" }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-28T22:16:00.000Z[UTC]"
+}

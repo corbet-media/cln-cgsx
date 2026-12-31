@@ -1,0 +1,30 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000210",
+  "kind": "table.model",
+  "rough": true,
+  "brief": {
+    "title": "Rough subscription cohort unit economics",
+    "summary": "Skeleton assumptions and LTV/CAC sheet with marks in place.",
+    "tableFormat": "csv",
+    "currency": "CHF",
+    "assumptions": [
+      { "id": "arpa_month", "label": "Monthly ARPA", "value": 45, "unit": "CHF" },
+      { "id": "cac", "label": "Customer acquisition cost", "value": 280, "unit": "CHF" }
+    ],
+    "sheets": [
+      {
+        "id": "unit",
+        "name": "UnitEconomics",
+        "purpose": "Cohort payback skeleton",
+        "columns": [
+          { "id": "metric", "header": "Metric", "kind": "text" },
+          { "id": "value", "header": "Value", "kind": "number" }
+        ],
+        "rows": []
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-28T22:19:00.000Z[UTC]"
+}

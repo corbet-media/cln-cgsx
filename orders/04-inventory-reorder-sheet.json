@@ -1,0 +1,40 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000204",
+  "kind": "table.sheet",
+  "brief": {
+    "title": "Warehouse stock reorder sheet",
+    "summary": "SKU stock levels compared against reorder thresholds with restock quantity.",
+    "tableFormat": "csv",
+    "sheets": [
+      {
+        "id": "stock",
+        "name": "Stock",
+        "purpose": "Current warehouse inventory and reorder flags",
+        "columns": [
+          { "id": "sku", "header": "SKU", "kind": "text" },
+          { "id": "on_hand", "header": "On Hand", "kind": "integer" },
+          { "id": "min_stock", "header": "Min Stock", "kind": "integer" },
+          { "id": "status", "header": "Status", "kind": "text" },
+          { "id": "order_qty", "header": "Order Qty", "kind": "integer" }
+        ],
+        "rows": [
+          { "sku": "BOLT-M3-10", "on_hand": 420, "min_stock": 500, "status": "=IF(B2<C2,\"REORDER\",\"OK\")", "order_qty": "=IF(B2<C2,C2*2-B2,0)" },
+          { "sku": "NUT-M3", "on_hand": 1200, "min_stock": 500, "status": "=IF(B3<C3,\"REORDER\",\"OK\")", "order_qty": "=IF(B3<C3,C3*2-B3,0)" },
+          { "sku": "BEARING-608", "on_hand": 45, "min_stock": 100, "status": "=IF(B4<C4,\"REORDER\",\"OK\")", "order_qty": "=IF(B4<C4,C4*2-B4,0)" }
+        ],
+        "totals": [
+          {
+            "label": "Total Units",
+            "cells": {
+              "on_hand": "=SUM(B2:B4)",
+              "order_qty": "=SUM(E2:E4)"
+            }
+          }
+        ]
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-28T22:13:00.000Z[UTC]"
+}

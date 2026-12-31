@@ -1,0 +1,9 @@
+contract = 1
+about = "House factual tone"
+
+[fields]
+character = ["clear", "factual"]
+prefer-words = ["utilize -> use"]
+heading-case = "sentence"
+exclamation-marks = "never"
+emoji = "never"

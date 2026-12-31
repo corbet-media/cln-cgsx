@@ -1,0 +1,517 @@
+{
+  "$defs": {
+    "BriefRights": {
+      "additionalProperties": false,
+      "description": "Rights carried into `CreationInfo.rights`, stated explicitly by whoever orders.",
+      "properties": {
+        "audience": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "holder": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "license": {
+          "description": "An SPDX licence expression.",
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "territories": {
+          "description": "ISO 3166-1 alpha-2 codes, or `001` for the world.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "thirdParty": {
+          "items": {
+            "$ref": "#/$defs/BriefThirdParty"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "holder",
+        "license",
+        "territories",
+        "audience"
+      ],
+      "type": "object"
+    },
+    "BriefThirdParty": {
+      "additionalProperties": false,
+      "description": "Third-party rights entry declared on the brief.",
+      "properties": {
+        "license": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "what": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "what",
+        "license",
+        "source"
+      ],
+      "type": "object"
+    },
+    "CellInput": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "format": "double",
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/CellObject"
+        }
+      ],
+      "description": "Cell input inside a row or total row: scalar, formula string (`=...`), null, or rich object."
+    },
+    "CellObject": {
+      "additionalProperties": false,
+      "description": "Rich cell specification when a cell carries explicit formula, format, or note metadata.",
+      "properties": {
+        "format": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "formula": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CellScalar"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "CellScalar": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "format": "double",
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Scalar literal cell value."
+    },
+    "ChartKind": {
+      "description": "Chart family matching `cgsg`'s `graphic.chart`.",
+      "enum": [
+        "bar",
+        "line",
+        "area",
+        "scatter"
+      ],
+      "type": "string"
+    },
+    "ChartPartSpec": {
+      "additionalProperties": false,
+      "description": "Optional `graphic.chart` part contracted out through `make.parts`.",
+      "properties": {
+        "chart": {
+          "$ref": "#/$defs/ChartKind"
+        },
+        "optional": {
+          "default": false,
+          "type": "boolean"
+        },
+        "ordered": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "role": {
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "type": "string"
+        },
+        "rough": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/ChartSeriesSpec"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sheet": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "takeaway": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "xColumn": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "yLabel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "chart",
+        "title",
+        "takeaway",
+        "sheet",
+        "xColumn",
+        "series"
+      ],
+      "type": "object"
+    },
+    "ChartSeriesSpec": {
+      "additionalProperties": false,
+      "description": "One series extracted from a sheet column for a contracted `graphic.chart` part.",
+      "properties": {
+        "highlight": {
+          "default": false,
+          "type": "boolean"
+        },
+        "name": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "yColumn": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "yColumn"
+      ],
+      "type": "object"
+    },
+    "ColumnSpec": {
+      "additionalProperties": false,
+      "description": "One typed column in a sheet.",
+      "properties": {
+        "format": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "header": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ColumnType",
+          "default": "text"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "width": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "header"
+      ],
+      "type": "object"
+    },
+    "ColumnType": {
+      "description": "Data type of one table column.",
+      "enum": [
+        "text",
+        "number",
+        "currency",
+        "percent",
+        "integer",
+        "date",
+        "boolean"
+      ],
+      "type": "string"
+    },
+    "NamedRangeSpec": {
+      "additionalProperties": false,
+      "description": "Named range mark and Excel defined name on a sheet.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$",
+          "type": "string"
+        },
+        "range": {
+          "minLength": 2,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "words": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "range"
+      ],
+      "type": "object"
+    },
+    "SheetSpec": {
+      "additionalProperties": false,
+      "description": "One worksheet definition.",
+      "properties": {
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/ColumnSpec"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "freezeCol": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "freezeRow": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 31,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "namedRanges": {
+          "items": {
+            "$ref": "#/$defs/NamedRangeSpec"
+          },
+          "type": "array"
+        },
+        "purpose": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rows": {
+          "default": [],
+          "items": {
+            "additionalProperties": {
+              "$ref": "#/$defs/CellInput"
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "totals": {
+          "items": {
+            "$ref": "#/$defs/SummaryRowSpec"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "columns"
+      ],
+      "type": "object"
+    },
+    "SummaryRowSpec": {
+      "additionalProperties": false,
+      "description": "Summary or total row placed after data rows on a sheet.",
+      "properties": {
+        "cells": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CellInput"
+          },
+          "type": "object"
+        },
+        "label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "cells"
+      ],
+      "type": "object"
+    },
+    "TableFormat": {
+      "description": "Output format for the code-computed `table` role (`KINDS.md`).",
+      "enum": [
+        "csv",
+        "json"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Brief for `table.sheet`.",
+  "properties": {
+    "alt": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "charts": {
+      "items": {
+        "$ref": "#/$defs/ChartPartSpec"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "people": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "rights": {
+      "$ref": "#/$defs/BriefRights"
+    },
+    "sheets": {
+      "items": {
+        "$ref": "#/$defs/SheetSpec"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "summary": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "tableFormat": {
+      "$ref": "#/$defs/TableFormat",
+      "default": "csv"
+    },
+    "title": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "summary",
+    "sheets",
+    "rights"
+  ],
+  "title": "SheetBrief",
+  "type": "object"
+}

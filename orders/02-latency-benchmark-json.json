@@ -1,0 +1,42 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000202",
+  "kind": "table.sheet",
+  "brief": {
+    "title": "Service latency before and after batching",
+    "summary": "JSON table comparing p95 latency before and after request batching.",
+    "tableFormat": "json",
+    "sheets": [
+      {
+        "id": "latency",
+        "name": "Latency",
+        "purpose": "p95 latency deltas in ms",
+        "columns": [
+          { "id": "service", "header": "Service", "kind": "text" },
+          { "id": "before_ms", "header": "Before (ms)", "kind": "integer" },
+          { "id": "after_ms", "header": "After (ms)", "kind": "integer" },
+          { "id": "delta_ms", "header": "Delta (ms)", "kind": "integer" },
+          { "id": "pct_change", "header": "Change %", "kind": "percent" }
+        ],
+        "rows": [
+          { "service": "API Gateway", "before_ms": 210, "after_ms": 110, "delta_ms": "=C2-B2", "pct_change": "=(C2-B2)/B2" },
+          { "service": "Worker Queue", "before_ms": 145, "after_ms": 68, "delta_ms": "=C3-B3", "pct_change": "=(C3-B3)/B3" },
+          { "service": "Search Index", "before_ms": 320, "after_ms": 164, "delta_ms": "=C4-B4", "pct_change": "=(C4-B4)/B4" }
+        ],
+        "totals": [
+          {
+            "label": "Mean",
+            "cells": {
+              "before_ms": "=AVERAGE(B2:B4)",
+              "after_ms": "=AVERAGE(C2:C4)",
+              "delta_ms": "=AVERAGE(D2:D4)",
+              "pct_change": "=AVERAGE(E2:E4)"
+            }
+          }
+        ]
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-28T22:11:00.000Z[UTC]"
+}

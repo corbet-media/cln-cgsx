@@ -1,0 +1,13 @@
+/target/
+.lock
+.send.lock
+.work/
+events.jsonl
+words/
+**/.tmp-*
+/.lock
+/.send.lock
+/.work/
+.tmp-*
+/events.jsonl
+/words/
