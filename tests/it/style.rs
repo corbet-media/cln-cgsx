@@ -765,7 +765,7 @@ border = "#64748B"
     assert_eq!(sub_style.sheet_ground(), None);
 
     let negated_note = vec![PersonNote {
-        at: cgs::cal::convention::time::Instant::from_unix_ms(1_700_000_000_000),
+        at: cgs::cal::convention::time::Instant::from_unix_ms(1_700_000_000_000).unwrap(),
         kind: PersonNoteKind::Order,
         text: "Do not use dark mode; keep light theme. Never use scientific notation.".to_owned(),
         by: None,
@@ -921,7 +921,7 @@ emoji = "rare"
 
     // 8. Multi-byte UTF-8 em-dash delimiter in person_words does not panic on clause boundaries
     let em_dash_note = vec![PersonNote {
-        at: cgs::cal::convention::time::Instant::from_unix_ms(1_700_000_000_000),
+        at: cgs::cal::convention::time::Instant::from_unix_ms(1_700_000_000_000).unwrap(),
         kind: PersonNoteKind::Order,
         text: "Quarterly report — dark mode; Summary — use compact-si".to_owned(),
         by: None,
@@ -982,7 +982,7 @@ heading-case = "sarcastic"
     .unwrap();
     let views = views_from(&bundle);
     let note = vec![PersonNote {
-        at: cgs::cal::convention::time::Instant::from_unix_ms(1_700_000_000_000),
+        at: cgs::cal::convention::time::Instant::from_unix_ms(1_700_000_000_000).unwrap(),
         kind: PersonNoteKind::Order,
         text: "Switch to dark mode".to_owned(),
         by: None,

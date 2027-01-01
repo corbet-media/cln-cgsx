@@ -377,8 +377,8 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "cal"
-version = "0.4.0"
-source = "git+https://forge.corbet.ch/corbet-cal/cal.git?rev=d4f184d0223ce34372e82e4928d53f9c91d8157b#d4f184d0223ce34372e82e4928d53f9c91d8157b"
+version = "0.5.0"
+source = "git+https://forge.corbet.ch/corbet-cal/cal.git?rev=aa48952a4f428e81ceb7f6944db106fdbd7ec777#aa48952a4f428e81ceb7f6944db106fdbd7ec777"
 dependencies = [
  "getrandom 0.4.4",
  "serde",
@@ -428,8 +428,8 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "cgs"
-version = "0.9.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=83d1d0189a358e49174325757d648e01953a2f73#83d1d0189a358e49174325757d648e01953a2f73"
+version = "0.10.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=f38eb68a8425f39132bc340385ed6a39e3f1ea8f#f38eb68a8425f39132bc340385ed6a39e3f1ea8f"
 dependencies = [
  "base64 0.23.1",
  "cal",
@@ -443,6 +443,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "signal-hook",
  "toml",
  "unicode-segmentation",
  "words",
@@ -450,13 +451,13 @@ dependencies = [
 
 [[package]]
 name = "cgs-colour"
-version = "0.9.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=83d1d0189a358e49174325757d648e01953a2f73#83d1d0189a358e49174325757d648e01953a2f73"
+version = "0.10.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=f38eb68a8425f39132bc340385ed6a39e3f1ea8f#f38eb68a8425f39132bc340385ed6a39e3f1ea8f"
 
 [[package]]
 name = "cgs-design"
-version = "0.9.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=83d1d0189a358e49174325757d648e01953a2f73#83d1d0189a358e49174325757d648e01953a2f73"
+version = "0.10.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=f38eb68a8425f39132bc340385ed6a39e3f1ea8f#f38eb68a8425f39132bc340385ed6a39e3f1ea8f"
 dependencies = [
  "cgs",
  "cgs-colour",
@@ -468,8 +469,8 @@ dependencies = [
 
 [[package]]
 name = "cgs-tone"
-version = "0.9.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=83d1d0189a358e49174325757d648e01953a2f73#83d1d0189a358e49174325757d648e01953a2f73"
+version = "0.10.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=f38eb68a8425f39132bc340385ed6a39e3f1ea8f#f38eb68a8425f39132bc340385ed6a39e3f1ea8f"
 dependencies = [
  "serde",
  "serde_json",
@@ -478,7 +479,7 @@ dependencies = [
 [[package]]
 name = "cgse"
 version = "0.1.0"
-source = "git+https://forge.corbet.ch/corbet-media/cln-cgse.git?rev=08dd2b7e08c886504fe2dbafcf8cb1d1c48e38b5#08dd2b7e08c886504fe2dbafcf8cb1d1c48e38b5"
+source = "git+https://forge.corbet.ch/corbet-media/cln-cgse.git?rev=b043448490e73f4f8c2c87b4e90b4216de69c8d9#b043448490e73f4f8c2c87b4e90b4216de69c8d9"
 dependencies = [
  "base64 0.23.1",
  "cal",
@@ -751,7 +752,7 @@ checksum = "7eed2c4702fa172d1ce21078faa7c5203e69f5394d48cc436d25928394a867a2"
 [[package]]
 name = "declaration"
 version = "0.1.0"
-source = "git+https://forge.corbet.ch/corbet-telemetry/cot.git?rev=913912da453af55228195b930cd515f3b0e0e31e#913912da453af55228195b930cd515f3b0e0e31e"
+source = "git+https://forge.corbet.ch/corbet-telemetry/cot.git?rev=803bb26793ead69c267a6270239ada6ab1f8df3b#803bb26793ead69c267a6270239ada6ab1f8df3b"
 dependencies = [
  "indexmap",
  "regex",
@@ -872,7 +873,7 @@ dependencies = [
 [[package]]
 name = "emit"
 version = "0.1.0"
-source = "git+https://forge.corbet.ch/corbet-telemetry/cot.git?rev=913912da453af55228195b930cd515f3b0e0e31e#913912da453af55228195b930cd515f3b0e0e31e"
+source = "git+https://forge.corbet.ch/corbet-telemetry/cot.git?rev=803bb26793ead69c267a6270239ada6ab1f8df3b#803bb26793ead69c267a6270239ada6ab1f8df3b"
 dependencies = [
  "declaration",
  "serde_json",
@@ -1743,9 +1744,9 @@ dependencies = [
 
 [[package]]
 name = "rust_xlsxwriter"
-version = "0.108.0"
+version = "0.109.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5515619650bb405e2681bfbfc2cce8d666da63402e81c0beb35abbf6ae1f33de"
+checksum = "295b2102d77be68afa36938222dad797b9a7a238b3feb15ba28b4a6233c61382"
 dependencies = [
  "zip 9.10.1",
 ]
@@ -1942,6 +1943,26 @@ name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+
+[[package]]
+name = "signal-hook"
+version = "0.4.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e172ce136889b21a5488cfe8601c0a2c97cff11816705e9ab91943b4778efb07"
+dependencies = [
+ "libc",
+ "signal-hook-registry",
+]
+
+[[package]]
+name = "signal-hook-registry"
+version = "1.4.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e8688983a5d291cd2220e0f2823aa7b29a2c221ae7066b5815408ea3a3808a34"
+dependencies = [
+ "errno",
+ "libc",
+]
 
 [[package]]
 name = "simd-adler32"
@@ -2428,7 +2449,7 @@ checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 [[package]]
 name = "words"
 version = "0.1.0"
-source = "git+https://forge.corbet.ch/corbet-telemetry/cot.git?rev=913912da453af55228195b930cd515f3b0e0e31e#913912da453af55228195b930cd515f3b0e0e31e"
+source = "git+https://forge.corbet.ch/corbet-telemetry/cot.git?rev=803bb26793ead69c267a6270239ada6ab1f8df3b#803bb26793ead69c267a6270239ada6ab1f8df3b"
 dependencies = [
  "serde",
  "serde_json",
